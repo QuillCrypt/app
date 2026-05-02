@@ -1,0 +1,72 @@
+name: 🐛 Bug Report
+description: Create a report to help us improve the QuillCrypt client
+title: "[BUG] "
+labels: bug
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report!
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Also tell us what you expected to happen.
+      placeholder: Tell us what you see!
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Steps to Reproduce
+      description: |
+        Describe the steps to reproduce the behavior:
+        1. Open the app
+        2. Go to '...'
+        3. Click on '....'
+        4. See error
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+        - Web (Dev)
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Please provide Node.js, Rust, and Tauri versions if applicable (run `npm run tauri info`).
+      placeholder: |
+        Node: v25.x.x
+        Rust: v1.93.x
+        Tauri: v2.x.x
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Log Output
+      description: Please copy and paste any relevant console/terminal output.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Bug Checklist
+      options:
+        - label: I have checked the existing issues and this is not a duplicate.
+          required: true
+        - label: I am using the latest version of the client.
+          required: true
