@@ -1,14 +1,31 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const LoginPage = () => {
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogin = (path: string) => {
+    setIsLoading(true);
+    // Simulate login delay
+    setTimeout(() => {
+      navigate(path);
+    }, 2000);
+  };
 
   return (
     <div className="bg-background text-on-background min-h-screen flex items-center justify-center font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-container-low to-background">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
       
+      {isLoading && (
+        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-background/60 backdrop-blur-md transition-all duration-300">
+          <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
+          <p className="mt-md font-label-lg text-primary animate-pulse">Establishing Secure Session...</p>
+        </div>
+      )}
+
       <main className="w-full max-w-md px-margin-mobile md:px-margin-desktop z-10">
-        <div className="bg-surface-container rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden flex flex-col p-lg md:p-xl space-y-xl relative before:absolute before:inset-0 before:bg-gradient-to-br before:from-primary/5 before:to-transparent before:pointer-events-none">
+        <div className={`bg-surface-container rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden flex flex-col p-lg md:p-xl space-y-xl relative transition-all duration-500 ${isLoading ? 'opacity-50 scale-95 pointer-events-none' : ''} before:absolute before:inset-0 before:bg-gradient-to-br before:from-primary/5 before:to-transparent before:pointer-events-none`}>
           
           <div className="flex justify-center">
             <div className="w-16 h-16 bg-surface-bright rounded-full flex items-center justify-center border border-outline-variant/50 shadow-inner relative overflow-hidden">
@@ -28,7 +45,7 @@ const LoginPage = () => {
 
           <div className="pt-sm space-y-md">
             <button 
-              onClick={() => navigate('/chats')}
+              onClick={() => handleLogin('/chats')}
               className="w-full flex items-center justify-center space-x-md bg-surface-bright hover:bg-surface-variant border border-outline-variant/50 transition-all duration-200 rounded-lg py-md px-lg font-label-md text-label-md text-on-surface shadow-sm group hover:-translate-y-0.5 active:scale-95"
             >
               <svg aria-hidden="true" className="w-5 h-5 fill-current text-on-surface group-hover:text-primary transition-colors" viewBox="0 0 24 24">
@@ -37,7 +54,7 @@ const LoginPage = () => {
               <span>Login with GitHub</span>
             </button>
             <button 
-              onClick={() => navigate('/login/github-permissions')}
+              onClick={() => handleLogin('/login/github-permissions')}
               className="w-full flex items-center justify-center space-x-md bg-transparent hover:bg-surface-variant/50 border border-outline-variant/30 transition-all duration-200 rounded-lg py-md px-lg font-label-md text-label-md text-on-surface-variant active:scale-95"
             >
               <span className="material-symbols-outlined text-outline text-[20px]">settings_accessibility</span>

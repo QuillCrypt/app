@@ -10,24 +10,48 @@ import SettingsPage from "./pages/SettingsPage";
 import { onOpenUrl } from "@tauri-apps/plugin-deep-link";
 
 function App() {
+  const isTauri = "__TAURI_INTERNALS__" in window;
+
   useEffect(() => {
+    if (!isTauri) return;
+
     const setupDeepLink = async () => {
-      const unlisten = await onOpenUrl((urls) => {
-        console.log(urls);
-      });
-      return unlisten;
+      try {
+        const unlisten = await onOpenUrl((urls) => {
+          console.log(urls);
+        });
+        return unlisten;
+      } catch (e) {
+        console.error("Failed to setup deep link:", e);
+      }
     };
 
     const promise = setupDeepLink();
 
     return () => {
-      promise.then((unlisten) => unlisten());
+      promise.then((unlisten) => {
+        if (unlisten) unlisten();
+      });
     };
-  }, []);
+  }, [isTauri]);
 
-  const isTauri = "__TAURI_INTERNALS__" in window;
   if (!isTauri) {
-    return <>This app must be compiled with tauri.</>;
+    return (
+      <div style={{ 
+        height: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        flexDirection: 'column',
+        gap: '1rem',
+        fontFamily: 'sans-serif',
+        background: '#1a1a1a',
+        color: 'white'
+      }}>
+        <h1 style={{ fontSize: '1.5rem' }}>Platform Not Supported</h1>
+        <p>This app must be compiled with Tauri to function correctly.</p>
+      </div>
+    );
   }
   return (
     <Router>
