@@ -1,9 +1,23 @@
 import java.util.Properties
+import com.android.aaptcompiler.android.isTruthy
+import groovy.json.JsonSlurper
+import java.net.URI
+import java.util.Locale
 
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("rust")
+}
+
+repositories {
+    google()
+    mavenCentral()
+    gradlePluginPortal()
+    maven {
+        url = findRustlsPlatformVerifierProject()
+        metadataSources.artifact()
+    }
 }
 
 val tauriProperties = Properties().apply {
@@ -15,10 +29,10 @@ val tauriProperties = Properties().apply {
 
 android {
     compileSdk = 36
-    namespace = "com.tauri.dev"
+    namespace = "com.quillcrypt.chat"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "com.tauri.dev"
+        applicationId = "com.quillcrypt.chat"
         minSdk = 24
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
@@ -65,6 +79,25 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.4")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.0")
+    implementation("rustls:rustls-platform-verifier:latest.release")
+}
+
+fun findRustlsPlatformVerifierProject(): URI {
+    val dependencyText = providers.exec {
+        workingDir = File("../../../")
+        commandLine("cargo", "metadata", "--format-version", "1", "--manifest-path", "src-tauri/Cargo.toml")
+    }
+        .standardOutput
+        .asText
+        .get()
+    val dependencyJson = JsonSlurper().parseText(dependencyText) as Map<*, *>
+    val packages = dependencyJson["packages"] as List<*>
+    val targetPackage = packages.find {
+        val pkgMap = it as Map<*, *>
+        pkgMap["name"] == "rustls-platform-verifier-android"
+    } as Map<*, *>
+    val manifestPath = targetPackage["manifest_path"] as String
+    return File(File(manifestPath).parentFile, "maven").toURI()
 }
 
 apply(from = "tauri.build.gradle.kts")

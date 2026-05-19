@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# rustls-platform-verifier - keep Android certificate verifier classes called via JNI
+-keep class org.rustls.platformverifier.** { *; }
+
+-keep class android.net.http.X509TrustManagerExtensions { *; }
+-keepclassmembers class * extends javax.net.ssl.X509ExtendedTrustManager { *; }

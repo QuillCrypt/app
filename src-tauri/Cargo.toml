@@ -1,10 +1,10 @@
 [package]
-name = "app"
+name = "QuillCrypt"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
-license = ""
-repository = ""
+description = "Secure messaging for developers"
+authors = ["Soumalya Ghosh"]
+license = "GNU AGPLv3"
+repository = "https://github.com/QuillCrypt/app"
 edition = "2021"
 rust-version = "1.77.2"
 
@@ -25,6 +25,11 @@ tauri = { version = "2.10.3", features = [] }
 tauri-plugin-log = "2"
 tauri-plugin-os = "2"
 tauri-plugin-deep-link = "2"
+rustls-platform-verifier = { version = "0.6", features = ["jni"] }
 
 [target."cfg(any(target_os = \"macos\", windows, target_os = \"linux\"))".dependencies]
 tauri-plugin-single-instance = { version = "2.0.0", features = ["deep-link"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+ndk-context = "0.1"
+jni = { version = "0.21", default-features = false }

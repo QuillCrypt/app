@@ -13,12 +13,14 @@
     "windows": [
       {
         "title": "QuillCrypt - Chat for Developers",
-        "width": 800,
+        "width": 900,
         "height": 700,
         "resizable": true,
         "fullscreen": false,
-        "minWidth": 800,
-        "minHeight": 700
+        "minWidth": 900,
+        "minHeight": 700,
+        "center": true,
+        "browserExtensionsEnabled": false
       }
     ],
     "security": {
@@ -40,7 +42,7 @@
     "deep-link": {
       "mobile": [
         {
-          "scheme": ["ovi"],
+          "scheme": ["quillcrypt"],
           "appLink": false
         }
       ],
